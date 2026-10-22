@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step Up · Inglês colaborativo</title>
+<meta name="description" content="Aulas de inglês 100% online e gratuitas, com mentores voluntários e certificado. Colaborar para avançar.">
+<link rel="icon" type="image/png" href="assets/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#22375F;
+  --teal:#1F959E;
+  --teal-band:#00939A;
+  --yellow:#FFD95A;
+  --ice:#EAFEFF;
+  --white:#FFFFFF;
+  --ink:#22375F;
+  --muted:#4A5E80;
+  --display:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --body:'Barlow', system-ui, sans-serif;
+  --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--white);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:.98;letter-spacing:.005em}
+mark{background:linear-gradient(transparent 60%, var(--yellow) 60%, var(--yellow) 96%, transparent 96%);color:inherit;padding:0 .08em}
+.t-teal{color:var(--teal)}
+.t-yellow{color:var(--yellow)}
+.t-navy{color:var(--navy)}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .25s, box-shadow .25s}
+nav.solid{background:var(--white);box-shadow:0 2px 14px rgba(34,55,95,.08)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-family:var(--display);font-weight:800;font-size:28px;text-decoration:none;letter-spacing:.01em}
+.brand span{color:var(--teal)}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{text-decoration:none;font-weight:600;font-size:16px}
+.nav-links a:hover{color:var(--teal)}
+.lang{display:flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.lang button{font:700 14px var(--body);background:none;border:0;color:var(--navy);padding:5px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--navy);color:var(--white)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 18px var(--display);text-transform:uppercase;letter-spacing:.04em;text-decoration:none;padding:14px 26px;border-radius:999px;border:3px solid var(--navy);transition:transform .15s, background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-navy{background:var(--navy);color:var(--white)}
+.btn-teal{background:var(--teal);border-color:var(--teal);color:var(--white)}
+.btn-ghost{background:transparent;color:var(--navy)}
+.btn-yellow{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+
+/* HERO */
+.hero{background:var(--white);padding:120px 0 72px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.kicker{font:700 22px var(--display);text-transform:uppercase;color:var(--teal);letter-spacing:.04em}
+.hero h1{font-size:clamp(56px,8vw,104px);font-weight:800;margin:10px 0 18px}
+.hero h1 .seja{color:var(--yellow);display:block;font-size:.62em;-webkit-text-stroke:0}
+.hero p.lead{font-size:21px;font-weight:500;max-width:30ch}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero-art{position:relative}
+.hero-art img{width:100%;max-width:540px;margin-left:auto}
+
+/* SECTIONS */
+section{padding:88px 0}
+.sec-title{font-size:clamp(40px,5.4vw,64px);font-weight:800;margin-bottom:18px}
+.sec-sub{font-size:20px;max-width:58ch;color:var(--muted)}
+
+/* COMO FUNCIONA */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px}
+.step{background:var(--white);border:3px solid var(--navy);border-radius:20px;padding:26px 22px}
+.step .num{font:800 64px var(--display);color:var(--teal);line-height:1}
+.step h3{font-size:26px;margin:8px 0 8px}
+.step p{font-size:16.5px;color:var(--muted)}
+.levels{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.levels span{font:800 22px var(--display);background:var(--navy);color:var(--white);padding:6px 16px;border-radius:10px}
+.levels span:nth-child(even){background:var(--teal)}
+
+/* PUBLICOS */
+.publicos{background:var(--ice)}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.card{border-radius:24px;padding:36px 32px;display:flex;flex-direction:column;gap:16px}
+.card.aluno{background:var(--white);border:3px solid var(--navy)}
+.card.mentor{background:var(--navy);color:var(--white)}
+.card .tag{font:800 20px var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--teal)}
+.card.mentor .tag{color:var(--yellow)}
+.card h3{font-size:clamp(30px,3.4vw,40px);font-family:var(--body);text-transform:none;font-weight:700;line-height:1.15}
+.card ul{list-style:none;display:grid;gap:10px;margin:6px 0 10px}
+.card li{padding-left:30px;position:relative;font-size:17px}
+.card li::before{content:"";position:absolute;left:0;top:.42em;width:16px;height:16px;border-radius:50%;background:var(--teal)}
+.card.mentor li::before{background:var(--yellow)}
+.card .btn{align-self:flex-start;margin-top:auto}
+
+/* POR QUE MENTOR */
+.porque-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.porque-big{font:800 clamp(80px,12vw,150px)/.82 var(--display);text-transform:uppercase}
+.porque-big .q{color:var(--navy)}
+.reasons{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:40px}
+.reason{border-top:5px solid var(--teal);padding-top:18px}
+.reason:nth-child(2){border-color:var(--yellow)}
+.reason:nth-child(3){border-color:var(--navy)}
+.reason:nth-child(4){border-color:var(--teal)}
+.reason h3{font-size:30px;margin-bottom:10px}
+.reason p{color:var(--muted);font-size:17px}
+
+/* CERTIFICADOS */
+.certs{background:var(--navy);color:var(--white)}
+.certs .sec-sub{color:#C9D6EC}
+.cert-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
+.cert{border:2px solid rgba(255,255,255,.25);border-radius:16px;padding:20px 16px;font-weight:600;font-size:16px;line-height:1.3}
+.cert b{display:block;font:800 22px var(--display);text-transform:uppercase;color:var(--yellow);margin-bottom:6px}
+
+/* NUMEROS */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+.n{text-align:left}
+.n strong{display:block;font:800 clamp(56px,7vw,88px)/1 var(--display);color:var(--teal)}
+.n:nth-child(2) strong{color:var(--navy)}
+.n:nth-child(4) strong{color:var(--navy)}
+.n span{font-weight:600;font-size:18px}
+
+/* PARCEIROS */
+.parceiros{background:var(--ice)}
+.parc-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+.parc-grid ul{list-style:none;display:grid;gap:14px;margin:26px 0 30px}
+.parc-grid li{font-size:18px;padding-left:34px;position:relative}
+.parc-grid li::before{content:"→";position:absolute;left:0;color:var(--teal);font-weight:700}
+.parc-art{background:var(--navy);border-radius:28px;padding:28px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+
+/* FOOTER */
+footer{background:var(--teal-band);color:var(--white);padding:44px 0}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.foot a{text-decoration:none;display:block;font-size:19px}
+.foot a:hover{text-decoration:underline}
+.slogan{font:600 26px/1.25 var(--display);text-align:right;letter-spacing:.02em}
+.slogan span{font-weight:500;opacity:.95;display:block}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease, transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* RESPONSIVE */
+@media (max-width:960px){
+  .hero-grid,.parc-grid{grid-template-columns:1fr}
+  .hero-art img{margin:0 auto;max-width:440px}
+  .steps{grid-template-columns:1fr 1fr}
+  .cert-grid{grid-template-columns:repeat(2,1fr)}
+  .nums{grid-template-columns:1fr 1fr}
+  .nav-links a.hide-sm{display:none}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .wrap{padding:0 16px}
+  section{padding:64px 0}
+  .hero{padding:100px 0 56px}
+  .steps,.cards2,.reasons{grid-template-columns:1fr}
+  .cert-grid{grid-template-columns:1fr 1fr}
+  .card{padding:28px 22px}
+  .slogan{text-align:left}
+
+  .btn{font-size:17px;padding:13px 22px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#topo" class="brand t-navy" aria-label="Step Up">STEP<span>UP</span></a>
+    <div class="nav-links">
+      <a href="#como" class="hide-sm" data-i18n="nav_como">Como funciona</a>
+      <a href="#mentor" class="hide-sm" data-i18n="nav_mentor">Seja mentor</a>
+      <a href="#parceiros" class="hide-sm" data-i18n="nav_parc">Parcerias</a>
+      <div class="lang" role="group" aria-label="Idioma">
+        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="wrap hero-grid">
+    <div class="rv">
+      <div class="kicker" data-i18n="hero_kicker">Inglês colaborativo como você nunca viu</div>
+      <h1 class="t-navy"><span class="seja" data-i18n="hero_seja">Seja</span>Step<span class="t-teal">Up</span></h1>
+      <p class="lead" data-i18n="hero_lead">Aulas de inglês <mark>100% online e gratuitas</mark>, dadas por jovens fluentes para estudantes de todo o Brasil. Com certificado no final!</p>
+      <div class="ctas">
+        <a class="btn btn-navy" href="https://www.instagram.com/stepup.learning/" target="_blank" rel="noopener" data-i18n="cta_aluno">Quero ser aluno</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/stepup.learning/" target="_blank" rel="noopener" data-i18n="cta_mentor">Quero ser mentor</a>
+      </div>
+    </div>
+    <div class="hero-art rv">
+      <img src="assets/logo.png" alt="Logo Step Up, Inglês colaborativo: duas pessoas de mãos dadas subindo nas letras UP, uma delas segurando uma bandeira" width="1480" height="1241">
+    </div>
+  </div>
+</header>
+
+<section id="como">
+  <div class="wrap">
+    <h2 class="sec-title rv" data-i18n="como_t">Como <span class="t-teal">funciona</span></h2>
+    <p class="sec-sub rv" data-i18n="como_sub">A Step Up conecta jovens que acabaram de conquistar seu certificado de inglês (IELTS, TOEFL, DET ou Cambridge) com quem quer aprender, especialmente estudantes de baixa renda com pouco acesso a cursos formais.</p>
+    <div class="steps">
+      <div class="step rv"><div class="num">4</div><h3 data-i18n="s1_t">Meses</h3><p data-i18n="s1_p">Cada ciclo dura quatro meses, com cerca de 40 horas de mentoria.</p></div>
+      <div class="step rv"><div class="num">2</div><h3 data-i18n="s2_t">Aulas por semana</h3><p data-i18n="s2_p">Online, pelo Google Meet ou Zoom, no horário que a turma combinar com o mentor.</p></div>
+      <div class="step rv"><div class="num">1</div><h3 data-i18n="s3_t">Mentor por turma</h3><p data-i18n="s3_p">Cada turma tem seu mentor, que prepara os conteúdos e corrige as atividades da semana.</p></div>
+      <div class="step rv"><div class="num">+</div><h3 data-i18n="s4_t">Atividades extras</h3><p data-i18n="s4_p">Conversation meetings, filmes e leituras para viver o inglês além da aula.</p></div>
+    </div>
+    <div class="levels rv" aria-label="Níveis CEFR">
+      <span>A1</span><span>A2</span><span>B1</span><span>B2</span>
+    </div>
+    <p class="sec-sub rv" style="margin-top:14px;font-size:17px" data-i18n="levels_p">Turmas por nível do Quadro Europeu Comum (CEFR). Antes de começar, você descobre o seu nível com um teste gratuito.</p>
+  </div>
+</section>
+
+<section class="publicos" id="publicos">
+  <div class="wrap">
+    <h2 class="sec-title rv" data-i18n="pub_t">Aluno <span class="t-teal">ou</span> mentor?</h2>
+    <div class="cards2">
+      <article class="card aluno rv">
+        <div class="tag" data-i18n="al_tag">Para mentorados</div>
+        <h3 data-i18n="al_h">Quer aprender <mark>inglês de graça</mark> e ainda ganhar um <mark>certificado</mark>?</h3>
+        <ul>
+          <li data-i18n="al_1">Duas aulas semanais com conteúdos exclusivos</li>
+          <li data-i18n="al_2">Exercícios personalizados e atividades dinâmicas</li>
+          <li data-i18n="al_3">Escrita, leitura, compreensão e conversação</li>
+          <li data-i18n="al_4">Desenvolva a fluência com confiança</li>
+        </ul>
+        <a class="btn btn-navy" href="https://www.instagram.com/stepup.learning/" target="_blank" rel="noopener" data-i18n="cta_aluno2">Inscreva-se no Instagram</a>
+      </article>
+      <article class="card mentor rv">
+        <div class="tag" data-i18n="me_tag">Para mentores</div>
+        <h3 data-i18n="me_h">Prefere usar seu inglês para <span class="t-yellow">transformar vidas</span> como mentor voluntário?</h3>
+        <ul>
+          <li data-i18n="me_1">Assuma uma turma e guie o progresso dela</li>
+          <li data-i18n="me_2">Pratique liderança, comunicação e didática</li>
+          <li data-i18n="me_3">Faça parte de uma rede de mentores que cresce junta</li>
+          <li data-i18n="me_4">Receba certificado pela sua contribuição</li>
+        </ul>
+        <a class="btn btn-yellow" href="https://www.instagram.com/stepup.learning/" target="_blank" rel="noopener" data-i18n="cta_mentor2">Seja mentor Step Up</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="mentor">
+  <div class="wrap">
+    <div class="porque-head rv">
+      <div>
+        <div class="kicker" data-i18n="pq_k">Compartilhe conhecimento e transforme uma jornada</div>
+        <h2 class="sec-title" style="margin-top:10px" data-i18n="pq_t">Por que ser <span class="t-yellow">mentor</span>?</h2>
+      </div>
+      <div class="porque-big" aria-hidden="true"><span class="q" data-i18n="pq_big1">Por</span><br><span class="t-teal" data-i18n="pq_big2">Que</span><span class="q">?</span></div>
+    </div>
+    <div class="reasons">
+      <div class="reason rv"><h3 data-i18n="r1_t">Transforme uma jornada</h3><p data-i18n="r1_p">Já imaginou o impacto que seu conhecimento pode ter na vida de alguém? Como mentor, você ajuda estudantes a superarem desafios no aprendizado, com suporte, dicas e motivação.</p></div>
+      <div class="reason rv"><h3 data-i18n="r2_t">Habilidades para <span class="t-teal">o futuro</span></h3><p data-i18n="r2_p">Ensinar também é um exercício de liderança, comunicação e didática. Você aprende a explicar conceitos complexos de forma simples e ganha confiança para se expressar.</p></div>
+      <div class="reason rv"><h3 data-i18n="r3_t">Uma comunidade engajada</h3><p data-i18n="r3_p">Você não estará sozinho nessa jornada! A Step Up é uma rede de apoio que incentiva, aprende junto e cresce coletivamente.</p></div>
+      <div class="reason rv"><h3 data-i18n="r4_t">Reconhecimento</h3><p data-i18n="r4_p">Além da satisfação de ajudar alguém a evoluir, você recebe um certificado reconhecendo sua contribuição. Um diferencial no seu desenvolvimento pessoal e acadêmico!</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="certs">
+  <div class="wrap">
+    <h2 class="sec-title rv" data-i18n="ce_t">Certificados para <span class="t-yellow">todas as categorias</span></h2>
+    <p class="sec-sub rv" data-i18n="ce_sub">Os certificados são entregues ao fim de cada ciclo ou evento.</p>
+    <div class="cert-grid">
+      <div class="cert rv"><b data-i18n="c1_b">Mentee</b><span data-i18n="c1">Certificado de conclusão</span></div>
+      <div class="cert rv"><b data-i18n="c2_b">Mentee</b><span data-i18n="c2">Conclusão com honras</span></div>
+      <div class="cert rv"><b data-i18n="c3_b">Mentor</b><span data-i18n="c3">Certificado de conclusão</span></div>
+      <div class="cert rv"><b data-i18n="c4_b">Mentor</b><span data-i18n="c4">Certificado com honras</span></div>
+      <div class="cert rv"><b data-i18n="c5_b">Extras</b><span data-i18n="c5">Participação em atividades extras</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="numeros">
+  <div class="wrap">
+    <h2 class="sec-title rv" data-i18n="nu_t">Democratizando <span class="t-teal">a educação</span></h2>
+    <div class="nums">
+      <div class="n rv"><strong>250+</strong><span data-i18n="n1">alunos atendidos</span></div>
+      <div class="n rv"><strong>33</strong><span data-i18n="n2">mentores treinados</span></div>
+      <div class="n rv"><strong>20+</strong><span data-i18n="n3">escolas e ONGs parceiras</span></div>
+      <div class="n rv"><strong>4</strong><span data-i18n="n4">países</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="parceiros" id="parceiros">
+  <div class="wrap parc-grid">
+    <div class="rv">
+      <div class="kicker" data-i18n="pa_k">Para escolas e ONGs</div>
+      <h2 class="sec-title" style="margin-top:10px" data-i18n="pa_t">Oportunidades <span class="t-teal">para todos</span></h2>
+      <p class="sec-sub" data-i18n="pa_sub">Sua escola ou ONG atende estudantes que querem aprender inglês? Vamos levar a Step Up até eles.</p>
+      <ul>
+        <li data-i18n="pa_1">Turmas gratuitas para os seus estudantes, do A1 ao B2</li>
+        <li data-i18n="pa_2">Mentores preparados e acompanhamento de presença</li>
+        <li data-i18n="pa_3">Certificado para cada aluno que concluir o ciclo</li>
+      </ul>
+      <div class="ctas">
+        <a class="btn btn-teal" href="mailto:ctt.stepup@gmail.com" data-i18n="pa_cta1">Fale com a gente</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/stepup.learning/" target="_blank" rel="noopener">@stepup.learning</a>
+      </div>
+    </div>
+    <div class="parc-art rv">
+      <img src="assets/icone.png" alt="Ilustração Step Up: duas pessoas de mãos dadas subindo uma pilha de livros, uma delas segurando uma bandeira" width="1480" height="1480" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a href="https://www.instagram.com/stepup.learning/" target="_blank" rel="noopener">@stepup.learning</a>
+      <a href="mailto:ctt.stepup@gmail.com">Ctt.stepup@gmail.com</a>
+    </div>
+    <div class="slogan" data-i18n="slogan">Colaborar para avançar.<span>Collaborate to advance.</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ES = {
+    nav_como:'Cómo funciona', nav_mentor:'Sé mentor', nav_parc:'Alianzas',
+    hero_kicker:'Inglés colaborativo como nunca lo viste', hero_seja:'Sé',
+    hero_lead:'Clases de inglés <mark>100% en línea y gratuitas</mark>, impartidas por jóvenes con fluidez para estudiantes de todas partes. ¡Con certificado al final!',
+    cta_aluno:'Quiero ser alumno', cta_mentor:'Quiero ser mentor',
+    como_t:'Cómo <span class="t-teal">funciona</span>',
+    como_sub:'Step Up conecta a jóvenes que recientemente obtuvieron su diploma de inglés (IELTS, TOEFL, DET o Cambridge) con quienes desean aprender, especialmente estudiantes de bajos recursos con acceso limitado a cursos formales.',
+    s1_t:'Meses', s1_p:'Cada ciclo dura cuatro meses, con cerca de 40 horas de mentoría.',
+    s2_t:'Clases por semana', s2_p:'En línea, por Google Meet o Zoom, en el horario que el grupo acuerde con su mentor.',
+    s3_t:'Mentor por grupo', s3_p:'Cada grupo tiene su mentor, que prepara los contenidos y corrige las actividades de la semana.',
+    s4_t:'Actividades extras', s4_p:'Conversation meetings, películas y lecturas para vivir el inglés más allá de la clase.',
+    levels_p:'Grupos por nivel del Marco Común Europeo de Referencia (CEFR). Antes de empezar, descubres tu nivel con una prueba gratuita.',
+    pub_t:'¿Alumno <span class="t-teal">o</span> mentor?',
+    al_tag:'Para mentees', al_h:'¿Quieres aprender <mark>inglés gratis</mark> y además obtener un <mark>certificado</mark>?',
+    al_1:'Dos clases semanales con contenidos exclusivos', al_2:'Ejercicios personalizados y actividades dinámicas', al_3:'Escritura, lectura, comprensión y conversación', al_4:'Desarrolla tu fluidez con confianza',
+    cta_aluno2:'Inscríbete en Instagram',
+    me_tag:'Para mentores', me_h:'¿Prefieres usar tu inglés para <span class="t-yellow">transformar vidas</span> como mentor voluntario?',
+    me_1:'Asume un grupo y guía su progreso', me_2:'Practica liderazgo, comunicación y didáctica', me_3:'Forma parte de una red de mentores que crece junta', me_4:'Recibe un certificado por tu contribución',
+    cta_mentor2:'Sé mentor Step Up',
+    pq_k:'Comparte conocimiento y transforma un camino', pq_t:'¿Por qué ser <span class="t-yellow">mentor</span>?', pq_big1:'Por', pq_big2:'Qué',
+    r1_t:'Transforma un camino', r1_p:'¿Te imaginas el impacto que tu conocimiento puede tener en la vida de alguien? Como mentor, ayudas a estudiantes a superar desafíos en el aprendizaje, con apoyo, consejos y motivación.',
+    r2_t:'Habilidades para <span class="t-teal">el futuro</span>', r2_p:'Enseñar también es un ejercicio de liderazgo, comunicación y didáctica. Aprendes a explicar conceptos complejos de forma simple y ganas confianza para expresarte.',
+    r3_t:'Una comunidad comprometida', r3_p:'¡No estarás solo en este camino! Step Up es una red de apoyo que impulsa, aprende en conjunto y crece colectivamente.',
+    r4_t:'Reconocimiento', r4_p:'Además de la satisfacción de ayudar a alguien a evolucionar, recibes un certificado que reconoce tu contribución. ¡Un diferencial en tu desarrollo personal y académico!',
+    ce_t:'Certificados para <span class="t-yellow">todas las categorías</span>', ce_sub:'Los certificados se entregan al final de cada ciclo o evento.',
+    c1_b:'Mentee', c1:'Certificado de conclusión', c2_b:'Mentee', c2:'Conclusión con honores', c3_b:'Mentor', c3:'Certificado de conclusión', c4_b:'Mentor', c4:'Certificado con honores', c5_b:'Extras', c5:'Participación en actividades extras',
+    nu_t:'Democratizando <span class="t-teal">la educación</span>',
+    n1:'alumnos atendidos', n2:'mentores capacitados', n3:'escuelas y ONG aliadas', n4:'países',
+    pa_k:'Para escuelas y ONG', pa_t:'Oportunidades <span class="t-teal">para todos</span>',
+    pa_sub:'¿Tu escuela u ONG atiende a estudiantes que quieren aprender inglés? Llevemos Step Up hasta ellos.',
+    pa_1:'Grupos gratuitos para tus estudiantes, del A1 al B2', pa_2:'Mentores preparados y seguimiento de asistencia', pa_3:'Certificado para cada alumno que complete el ciclo',
+    pa_cta1:'Habla con nosotros',
+    slogan:'Colaborar para avanzar.<span>Collaborate to advance.</span>'
+  };
+  var nodes = document.querySelectorAll('[data-i18n]');
+  var PT = {};
+  nodes.forEach(function(n){ PT[n.dataset.i18n] = n.innerHTML; });
+  var meta = {
+    pt:{lang:'pt-BR', title:'Step Up · Inglês colaborativo'},
+    es:{lang:'es', title:'Step Up · Inglés colaborativo'}
+  };
+  function setLang(l){
+    var dict = l === 'es' ? ES : PT;
+    nodes.forEach(function(n){ var v = dict[n.dataset.i18n]; if (v != null) n.innerHTML = v; });
+    document.documentElement.lang = meta[l].lang;
+    document.title = meta[l].title;
+    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
+    try { localStorage.setItem('stepup-lang', l); } catch(e){}
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.dataset.lang); });
+  });
+  var saved = null;
+  try { saved = localStorage.getItem('stepup-lang'); } catch(e){}
+  if (!saved && /^es\b/i.test(navigator.language || '')) saved = 'es';
+  if (saved === 'es') setLang('es');
+
+  var nav = document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('solid', window.scrollY > 24); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  var els = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('in'); }); }
+})();
+</script>
+</body>
+</html>
